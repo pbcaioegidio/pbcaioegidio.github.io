@@ -709,7 +709,7 @@ h3 { font-variation-settings: "wdth" 85; font-weight: 750; font-size: 1.35rem; l
 }
 .area .icones { margin: 0; }
 .icone-texto { padding-left: .65rem; color: var(--suave); font-weight: 600; }
-.area-estudo { grid-column: span 2; border-style: dashed; }
+.area-estudo { grid-column: 1 / -1; border-style: dashed; }
 .area-estudo h4 { background: transparent; color: var(--titulo); border: 2px dashed var(--titulo); }
 .area-estudo .icone img { filter: grayscale(1); opacity: .75; }
 .area-estudo .icone:hover img { filter: none; opacity: 1; }
