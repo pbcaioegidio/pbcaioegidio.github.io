@@ -1,0 +1,291 @@
+/* Caio Egidio: portfólio. Paleta de cartaz de oferta de varejo + papel térmico de etiqueta. */
+:root {
+  --fundo: #E7EAE6;        /* balcão cinza-esverdeado */
+  --papel: #FBFAF5;        /* papel térmico */
+  --tinta: #161616;        /* impressão térmica */
+  --texto: #2A2B2E;
+  --suave: #5E6167;
+  --oferta: #FFD21F;       /* amarelo de cartaz */
+  --preco: #D8261C;        /* vermelho de etiqueta de preço */
+  --chapa: #2B3540;        /* corpo da impressora */
+  --linha: #C9CDC8;
+
+  --condensada: "Archivo", system-ui, sans-serif;
+  --raio: 4px;
+  --medida: 68ch;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: var(--condensada);
+  font-variation-settings: "wdth" 100;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--preco); outline-offset: 3px; }
+
+.pular { position: absolute; left: -999px; top: 0; background: var(--tinta); color: var(--papel); padding: .5rem 1rem; z-index: 10; }
+.pular:focus { left: 1rem; }
+
+/* Títulos: condensada e pesada, como cartaz de loja */
+h1, h2, h3 { font-family: var(--condensada); color: var(--tinta); margin: 0; }
+h1 {
+  font-variation-settings: "wdth" 70;
+  font-weight: 850;
+  font-size: clamp(2.4rem, 5.2vw, 4.4rem);
+  line-height: .98;
+  letter-spacing: -.01em;
+  max-width: 14ch;
+}
+h2 {
+  font-variation-settings: "wdth" 66;
+  font-weight: 850;
+  font-size: clamp(2.2rem, 4.4vw, 3.4rem);
+  line-height: 1;
+  margin-bottom: 1.75rem;
+}
+h3 { font-variation-settings: "wdth" 85; font-weight: 750; font-size: 1.35rem; line-height: 1.2; }
+
+/* Topo */
+.topo {
+  position: sticky; top: 0; z-index: 5;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: .75rem clamp(1rem, 4vw, 3rem);
+  background: color-mix(in srgb, var(--fundo) 88%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--linha);
+}
+.marca {
+  display: grid; place-items: center;
+  width: 2.4rem; height: 2.4rem;
+  background: var(--oferta); color: var(--tinta);
+  font-variation-settings: "wdth" 70; font-weight: 900; font-size: 1.1rem;
+  text-decoration: none; border-radius: var(--raio);
+}
+.topo nav { display: flex; gap: clamp(.75rem, 2.5vw, 2rem); overflow-x: auto; }
+.topo nav a { text-decoration: none; font-weight: 600; font-size: .95rem; white-space: nowrap; color: var(--suave); }
+.topo nav a:hover { color: var(--tinta); }
+
+/* Abertura: impressora à esquerda, texto à direita */
+.abertura {
+  display: grid;
+  grid-template-columns: minmax(300px, 420px) 1fr;
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: start;
+  padding: clamp(2rem, 6vw, 5rem) clamp(1rem, 4vw, 3rem) clamp(3rem, 7vw, 6rem);
+  max-width: 1240px; margin: 0 auto;
+}
+.abertura-texto { padding-top: clamp(0rem, 4vw, 4rem); }
+.abertura-texto p { max-width: 52ch; color: var(--texto); font-size: 1.15rem; margin: 1.5rem 0 2rem; }
+
+.acoes { display: flex; flex-wrap: wrap; gap: .75rem; }
+.botao {
+  display: inline-block; padding: .8rem 1.3rem;
+  border: 2px solid var(--tinta); border-radius: var(--raio);
+  font-weight: 700; text-decoration: none; color: var(--tinta);
+  background: transparent;
+  transition: background .15s, transform .15s;
+}
+.botao:hover { background: var(--papel); }
+.botao:active { transform: translateY(1px); }
+.botao-cheio { background: var(--oferta); }
+.botao-cheio:hover { background: #ffdc4f; }
+
+/* A impressora */
+.impressora-area { position: relative; display: flex; flex-direction: column; align-items: center; }
+.impressora { position: relative; width: 100%; max-width: 380px; z-index: 2; }
+.impressora-corpo {
+  height: 92px;
+  background: linear-gradient(180deg, #36424f 0%, var(--chapa) 60%, #222a33 100%);
+  border-radius: 14px 14px 6px 6px;
+  box-shadow: 0 18px 30px -18px rgba(20, 30, 40, .55), inset 0 1px 0 rgba(255,255,255,.12);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 1.2rem;
+}
+.impressora-nome { color: #9aa6b2; font-size: .8rem; font-weight: 600; letter-spacing: .02em; }
+.impressora-luz {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: #3ddc84; box-shadow: 0 0 8px #3ddc84;
+}
+.imprimindo .impressora-luz { animation: piscar .35s steps(2) infinite; background: var(--oferta); box-shadow: 0 0 8px var(--oferta); }
+@keyframes piscar { 50% { opacity: .25; } }
+.impressora-boca {
+  height: 14px; margin: 0 18px;
+  background: #11161b;
+  border-radius: 0 0 8px 8px;
+  box-shadow: inset 0 4px 6px rgba(0,0,0,.6);
+}
+
+/* A etiqueta sai pela boca da impressora */
+.etiqueta-trilho {
+  position: relative; width: 100%; max-width: 340px;
+  margin-top: -6px; z-index: 1;
+  overflow: hidden;            /* esconde o que ainda está "dentro" da impressora */
+  padding: 0 6px 22px;
+}
+.etiqueta {
+  --altura: 0px;
+  position: relative;
+  background: var(--papel);
+  color: var(--tinta);
+  border-radius: 0 0 6px 6px;
+  box-shadow: 0 10px 18px -10px rgba(0,0,0,.35);
+  transform-origin: top center;
+}
+/* Picote no pé da etiqueta */
+.etiqueta::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 6px;
+  background: radial-gradient(circle at 6px -1px, transparent 6px, var(--papel) 6.5px) 0 0 / 12px 6px repeat-x;
+}
+.etiqueta-conteudo { padding: 1.4rem 1.4rem 1.2rem; }
+
+.et-topo { display: flex; justify-content: space-between; margin: 0 0 1rem; font-size: .85rem; font-weight: 700; border-bottom: 2px solid var(--tinta); padding-bottom: .5rem; }
+.et-nome {
+  margin: 0;
+  font-variation-settings: "wdth" 62; font-weight: 900;
+  font-size: clamp(3.4rem, 9vw, 4.6rem); line-height: .86;
+  text-transform: uppercase; letter-spacing: -.01em;
+}
+.et-cargo {
+  display: inline-block; margin: .9rem 0 .8rem;
+  background: var(--tinta); color: var(--papel);
+  padding: .25rem .55rem; font-weight: 800; font-size: 1.05rem;
+  font-variation-settings: "wdth" 80;
+}
+.et-itens { list-style: none; padding: 0; margin: 0 0 1rem; font-weight: 600; font-size: .95rem; line-height: 1.45; }
+.et-barras { display: flex; align-items: stretch; height: 58px; gap: 0; }
+.et-barras span { display: block; background: var(--tinta); }
+.et-codigo { margin: .35rem 0 0; font-size: .8rem; font-weight: 600; letter-spacing: .32em; text-align: center; }
+
+.reimprimir {
+  margin-top: .2rem;
+  font: inherit; font-weight: 700; font-size: .95rem;
+  background: none; border: 0; padding: .4rem .6rem; cursor: pointer;
+  color: var(--suave); text-decoration: underline; text-underline-offset: 3px;
+}
+.reimprimir:hover { color: var(--tinta); }
+.reimprimir[disabled] { opacity: .4; cursor: default; }
+
+/* Seções */
+.bloco { max-width: 1040px; margin: 0 auto; padding: clamp(3rem, 7vw, 5.5rem) clamp(1rem, 4vw, 3rem); border-top: 1px solid var(--linha); }
+.bloco-nota { max-width: var(--medida); margin: -.75rem 0 2rem; color: var(--suave); }
+
+/* Linha do tempo */
+.linha { list-style: none; margin: 0; padding: 0; }
+.linha > li {
+  display: grid; grid-template-columns: 11rem 1fr; gap: 1.5rem;
+  padding: 1.6rem 0; border-bottom: 1px solid var(--linha);
+}
+.linha > li:last-child { border-bottom: 0; }
+.linha-data { margin: .2rem 0 0; font-weight: 700; color: var(--suave); font-variant-numeric: tabular-nums; }
+.linha-papel { margin: .25rem 0 .75rem; color: var(--suave); }
+.linha ul { margin: 0; padding-left: 1.1rem; max-width: var(--medida); }
+.linha ul li { margin: .3rem 0; }
+.linha ul li::marker { color: var(--preco); }
+
+/* Projetos como cartazes de oferta */
+.cartazes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+.cartaz {
+  background: var(--papel);
+  border: 2px solid var(--tinta);
+  border-radius: var(--raio);
+}
+.cartaz-grande { grid-column: 1 / -1; background: var(--oferta); }
+.cartaz summary {
+  list-style: none; cursor: pointer;
+  display: grid; gap: .4rem;
+  padding: 1.3rem 3.2rem 1.3rem 1.3rem; position: relative;
+}
+.cartaz summary::-webkit-details-marker { display: none; }
+.cartaz summary::after {
+  content: "+"; position: absolute; right: 1.1rem; top: 1rem;
+  font-size: 1.8rem; font-weight: 800; line-height: 1;
+  transition: transform .2s;
+}
+.cartaz[open] summary::after { transform: rotate(45deg); }
+.cartaz-titulo {
+  font-variation-settings: "wdth" 66; font-weight: 900;
+  font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1; color: var(--tinta);
+}
+.cartaz-grande .cartaz-titulo { font-size: clamp(2.2rem, 5vw, 3.4rem); }
+.cartaz-resumo { max-width: 52ch; }
+.cartaz-stack {
+  justify-self: start; margin-top: .3rem;
+  background: var(--preco); color: #fff;
+  font-weight: 700; font-size: .85rem; padding: .15rem .5rem; border-radius: 2px;
+}
+.cartaz-detalhe { padding: 0 1.3rem 1.3rem; max-width: var(--medida); }
+.cartaz-detalhe p { margin: 0; border-top: 1px dashed currentColor; padding-top: .9rem; }
+.cartaz[open] .cartaz-detalhe { animation: abrir .25s ease-out; }
+@keyframes abrir { from { opacity: 0; transform: translateY(-4px); } }
+
+/* Tecnologias */
+.stack { display: grid; grid-template-columns: 1.6fr 1fr; gap: clamp(1.5rem, 4vw, 3rem); }
+.stack h3 { margin-bottom: 1rem; }
+.stack dl { display: grid; grid-template-columns: 7.5rem 1fr; gap: .55rem 1rem; margin: 0; }
+.stack dt { font-weight: 800; color: var(--tinta); }
+.stack dd { margin: 0; }
+.stack-estudo { background: var(--papel); padding: 1.3rem; border-radius: var(--raio); align-self: start; border: 1px solid var(--linha); }
+.stack-estudo p { margin: 0; }
+.stack-obs { margin-top: .75rem !important; color: var(--suave); font-size: .95rem; }
+
+/* Formação */
+.formacao { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+.formacao li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--linha); }
+.formacao li:last-child { border-bottom: 0; }
+.formacao strong { color: var(--tinta); }
+.formacao span { color: var(--suave); }
+
+/* Contato: o grande cartaz amarelo do fim */
+.contato {
+  background: var(--oferta);
+  padding: clamp(3rem, 8vw, 6rem) clamp(1rem, 4vw, 3rem);
+  text-align: left;
+}
+.contato > * { max-width: 1040px; margin-left: auto; margin-right: auto; }
+.contato h2 { font-size: clamp(2.6rem, 7vw, 5rem); margin-bottom: 1rem; }
+.contato p { margin-top: 0; margin-bottom: 2rem; font-size: 1.15rem; }
+.contato .botao-cheio { background: var(--tinta); color: var(--oferta); }
+.contato .botao-cheio:hover { background: #2c2c2c; }
+.contato .botao:not(.botao-cheio):hover { background: #ffe15a; }
+
+.rodape { padding: 1.5rem clamp(1rem, 4vw, 3rem); color: var(--suave); font-size: .9rem; }
+.rodape p { max-width: 1040px; margin: 0 auto; }
+
+/* Celular */
+@media (max-width: 820px) {
+  .abertura { grid-template-columns: 1fr; }
+  .impressora-area { order: 1; }
+  .abertura-texto { order: 2; padding-top: 0; }
+  .linha > li { grid-template-columns: 1fr; gap: .25rem; }
+  .cartazes { grid-template-columns: 1fr; }
+  .stack { grid-template-columns: 1fr; }
+  .stack dl { grid-template-columns: 1fr; gap: .1rem; }
+  .stack dd { margin-bottom: .6rem; }
+  .formacao li { grid-template-columns: 1fr; gap: .2rem; }
+  .topo nav a { font-size: .88rem; }
+}
+@media (max-width: 420px) {
+  .topo nav { gap: .7rem; }
+  .marca { width: 2.1rem; height: 2.1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Sobra um cartaz na última linha: ocupa a largura toda */
+@media (min-width: 821px) {
+  .cartazes > .cartaz:last-child:nth-child(even) { grid-column: 1 / -1; }
+}
+
+/* Antes de imprimir, a etiqueta fica dentro da impressora (sem piscar pronta na tela). */
+.vai-imprimir .etiqueta { transform: translateY(-101%); }
