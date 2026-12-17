@@ -24,7 +24,8 @@
     <nav aria-label="Seções">
       <a href="#trabalho">Experiência</a>
       <a href="#projetos">Projetos</a>
-      <a href="#stack">Tecnologias</a>
+      <a class="some-celular" href="#pessoais">Pessoais</a>
+      <a class="some-celular" href="#stack">Tecnologias</a>
       <a href="#contato">Contato</a>
     </nav>
   </header>
@@ -50,11 +51,15 @@
                 <li>Vue.js · React · TypeScript</li>
                 <li>Flutter · Go</li>
               </ul>
-              <div class="et-barras" id="barras" aria-hidden="true"></div>
-              <p class="et-codigo" id="codigo" aria-hidden="true"></p>
+              <button class="et-leitor" id="leitor" type="button" aria-label="Bipar o código de barras e abrir a ficha de contato">
+                <span class="et-barras" id="barras" aria-hidden="true"></span>
+                <span class="et-codigo" id="codigo" aria-hidden="true"></span>
+                <span class="et-laser" aria-hidden="true"></span>
+              </button>
             </div>
           </article>
         </div>
+        <p class="dica">Toque no código de barras para bipar.</p>
         <button class="reimprimir" id="reimprimir" type="button">Imprimir de novo</button>
       </div>
 
@@ -66,6 +71,7 @@
           <a class="botao" href="https://www.linkedin.com/in/caioegidio" target="_blank" rel="noopener">LinkedIn</a>
           <a class="botao" href="https://github.com/pbcaioegidio" target="_blank" rel="noopener">GitHub</a>
         </div>
+        <p class="abertura-nota">Mais de 70 repositórios desde 2025, entre trabalho e projetos pessoais.</p>
       </div>
     </section>
 
@@ -82,6 +88,7 @@
               <li>Dashboard de indicadores que lê o WinThor só para consulta, com Redis e atualização em tempo real.</li>
               <li>Apps Flutter: intranet com notificações, TV indoor das lojas e coletor de inventário ligado ao WinThor.</li>
               <li>Portal de vagas com candidatura online e acompanhamento do candidato.</li>
+              <li>Servidor local das lojas que consulta preço e chama a fila numa TV box, página de NPS e intranet desktop em Electron.</li>
               <li>Docker com GitHub Actions: deploy automático em homologação e blue/green em produção.</li>
             </ul>
           </div>
@@ -96,6 +103,7 @@
               <li>Emissão de NF-e com cancelamento, carta de correção e contingência quando a SEFAZ cai.</li>
               <li>Agente de impressão em Go para etiquetas Zebra e cartazes Epson, com instalador para Windows e Linux.</li>
               <li>SaaS multiempresa com subdomínio por empresa, white label e domínio próprio.</li>
+              <li>SaaS de contabilidade para o Simples Nacional, em Laravel e Vue.js.</li>
               <li>Centenas de testes automatizados com Pest: unitários, de feature e de navegador.</li>
             </ul>
           </div>
@@ -132,6 +140,7 @@
       <div class="cartazes">
         <details class="cartaz cartaz-grande">
           <summary>
+            <span class="vis vis-cartaz" aria-hidden="true"><span class="vis-cartaz-papel"><b>Oferta</b><i>Arroz 5 kg</i><em>R$ 24,90</em></span></span>
             <span class="cartaz-titulo">Agente de impressão</span>
             <span class="cartaz-resumo">Programa em Go que roda nas lojas e imprime etiquetas e cartazes de preço.</span>
             <span class="cartaz-stack">Go</span>
@@ -142,6 +151,7 @@
         </details>
         <details class="cartaz">
           <summary>
+            <span class="vis vis-nfe" aria-hidden="true"><span class="vis-pedido">Pedido 1042<small>Mercado Livre</small></span><span class="vis-seta"></span><span class="vis-nota">NF-e<small>Série 1</small><b>Autorizada</b></span></span>
             <span class="cartaz-titulo">ERP de autopeças</span>
             <span class="cartaz-resumo">Pedidos do Mercado Livre e da Shopee, estoque, NF-e e WhatsApp com IA.</span>
             <span class="cartaz-stack">Laravel · Vue.js · MySQL</span>
@@ -152,6 +162,7 @@
         </details>
         <details class="cartaz">
           <summary>
+            <span class="vis vis-abas" aria-hidden="true"><span>loja-azul.app</span><span>loja-verde.app</span><span>sualoja.com.br</span></span>
             <span class="cartaz-titulo">SaaS white label</span>
             <span class="cartaz-resumo">Uma plataforma, várias empresas, cada uma com o próprio endereço e marca.</span>
             <span class="cartaz-stack">Laravel · Vue.js · Docker</span>
@@ -162,6 +173,7 @@
         </details>
         <details class="cartaz">
           <summary>
+            <span class="vis vis-celular" aria-hidden="true"><span class="vis-tela"><span class="vis-aviso">Inventário: 128 itens conferidos</span><span class="vis-linha"></span><span class="vis-linha curta"></span><span class="vis-linha"></span></span></span>
             <span class="cartaz-titulo">Apps da rede de lojas</span>
             <span class="cartaz-resumo">Intranet, TV indoor e coletor de inventário integrados ao WinThor.</span>
             <span class="cartaz-stack">Flutter · Dart · Electron</span>
@@ -172,6 +184,7 @@
         </details>
         <details class="cartaz">
           <summary>
+            <span class="vis vis-barras" aria-hidden="true"><span style="--h:45%"></span><span style="--h:70%"></span><span style="--h:55%"></span><span style="--h:90%"></span><span style="--h:65%"></span><span style="--h:80%"></span></span>
             <span class="cartaz-titulo">Painel de indicadores</span>
             <span class="cartaz-resumo">Números do ERP em tempo real, sem pesar no banco da empresa.</span>
             <span class="cartaz-stack">Laravel · Redis · Oracle</span>
@@ -182,6 +195,7 @@
         </details>
         <details class="cartaz">
           <summary>
+            <span class="vis vis-guia" aria-hidden="true"><span class="vis-guia-papel">Guia DAS<small>Simples Nacional</small><span class="vis-linha"></span><span class="vis-linha curta"></span><b>Pago</b></span></span>
             <span class="cartaz-titulo">SaaS de contabilidade</span>
             <span class="cartaz-resumo">Para empresas do Simples Nacional: painel, assinatura, empresas e parceiros.</span>
             <span class="cartaz-stack">Laravel · Vue.js</span>
@@ -191,6 +205,33 @@
           </div>
         </details>
       </div>
+    </section>
+
+    <section class="bloco" id="pessoais" aria-labelledby="t-pessoais">
+      <h2 id="t-pessoais">Projetos pessoais</h2>
+      <p class="bloco-nota">Feitos por mim, no meu tempo, do servidor ao app.</p>
+      <ul class="pessoais">
+        <li>
+          <h3>Assistente com IA</h3>
+          <p>Agente que atende no WhatsApp e no Telegram usando o Claude. Entende texto, foto e áudio (transcrição local na placa de vídeo), consulta e-mails e executa tarefas com travas de segurança no código. Mais de 700 testes e deploy automático a cada versão.</p>
+          <p class="pessoais-stack">Laravel · Claude (IA) · Docker · Whisper · Telegram</p>
+        </li>
+        <li>
+          <h3>Watchtower</h3>
+          <p>Monitoramento de câmeras IP em tempo real, com baixa latência, câmeras ONVIF e RTSP e gravação 24 horas. Tem app Android que abre o painel em tela cheia.</p>
+          <p class="pessoais-stack">Laravel · Vue.js · Inertia · PostgreSQL · Redis · FFmpeg · Flutter</p>
+        </li>
+        <li>
+          <h3>Winchestack</h3>
+          <p>Painel que mostra, ao vivo, quem está assistindo às câmeras e quem está conectado na rede de casa. Tem app Android com o login lembrado.</p>
+          <p class="pessoais-stack">Laravel · Vue.js · Inertia · PostgreSQL · Redis · Java</p>
+        </li>
+        <li>
+          <h3>FrontLine</h3>
+          <p>Servidor de um jogo de tiro online: autenticação, partidas, launcher e banco de dados, rodando em Docker numa VPS. Junto, o site de download e um bot de Discord para a comunidade.</p>
+          <p class="pessoais-stack">C# / .NET · PostgreSQL · Docker · React · TypeScript · Discord.js</p>
+        </li>
+      </ul>
     </section>
 
     <section class="bloco" id="stack" aria-labelledby="t-stack">
@@ -235,6 +276,24 @@
       </div>
     </section>
   </main>
+
+  <dialog class="ficha" id="ficha" aria-labelledby="ficha-titulo">
+    <div class="ficha-tela">
+      <p class="ficha-lido">Código lido</p>
+      <h2 id="ficha-titulo">Caio Egidio</h2>
+      <dl>
+        <dt>Cargo</dt><dd>Desenvolvedor Full Stack</dd>
+        <dt>Nível</dt><dd>Júnior / Pleno</dd>
+        <dt>Local</dt><dd>Goiânia-GO, remoto ou presencial em GO e DF</dd>
+        <dt>Situação</dt><dd>Disponível para conversar</dd>
+      </dl>
+      <div class="acoes">
+        <a class="botao botao-cheio" href="https://www.linkedin.com/in/caioegidio" target="_blank" rel="noopener">Falar no LinkedIn</a>
+        <a class="botao" href="https://github.com/pbcaioegidio" target="_blank" rel="noopener">Ver o GitHub</a>
+      </div>
+      <form method="dialog"><button class="ficha-fechar" type="submit">Fechar</button></form>
+    </div>
+  </dialog>
 
   <footer class="rodape">
     <p>Caio da Silva Egidio, Goiânia-GO</p>

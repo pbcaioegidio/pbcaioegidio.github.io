@@ -47,6 +47,61 @@
   }
 
   botao.addEventListener('click', imprimir);
+
+  // Leitor: passa o laser, toca um bip e abre a ficha, como um coletor lendo um produto.
+  const leitor = document.getElementById('leitor');
+  const ficha = document.getElementById('ficha');
+  let audio = null;
+  function bip() {
+    try {
+      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+      const osc = audio.createOscillator();
+      const vol = audio.createGain();
+      osc.type = 'square';
+      osc.frequency.value = 2650;
+      vol.gain.setValueAtTime(0.06, audio.currentTime);
+      vol.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + 0.14);
+      osc.connect(vol).connect(audio.destination);
+      osc.start();
+      osc.stop(audio.currentTime + 0.15);
+    } catch (e) { /* sem som, segue sem bip */ }
+  }
+  function abrirFicha() {
+    if (typeof ficha.showModal === 'function') ficha.showModal();
+    else ficha.setAttribute('open', '');
+  }
+  leitor.addEventListener('click', () => {
+    if (area.classList.contains('bipando')) return;
+    if (semMovimento) { bip(); abrirFicha(); return; }
+    area.classList.add('bipando');
+    setTimeout(() => {
+      bip();
+      area.classList.add('lido');
+      if (navigator.vibrate) navigator.vibrate(40);
+    }, 900);
+    setTimeout(() => {
+      area.classList.remove('bipando', 'lido');
+      abrirFicha();
+    }, 1250);
+  });
+  // Fecha ao tocar fora da ficha.
+  ficha.addEventListener('click', (e) => { if (e.target === ficha) ficha.close(); });
+
+  // Desenhos dos projetos: animam uma vez, quando aparecem na tela.
+  const desenhos = document.querySelectorAll('.vis');
+  if ('IntersectionObserver' in window && !semMovimento) {
+    const olho = new IntersectionObserver((itens) => {
+      for (const item of itens) {
+        if (item.isIntersecting) {
+          item.target.classList.add('visto');
+          olho.unobserve(item.target);
+        }
+      }
+    }, { threshold: 0.6 });
+    desenhos.forEach((d) => olho.observe(d));
+  } else {
+    desenhos.forEach((d) => d.classList.add('visto'));
+  }
   if (semMovimento) {
     botao.hidden = true;
   } else {
