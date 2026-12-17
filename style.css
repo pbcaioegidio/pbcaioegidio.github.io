@@ -755,3 +755,34 @@ h3 { font-variation-settings: "wdth" 85; font-weight: 750; font-size: 1.35rem; l
 @media (max-width: 560px) { .cursos { grid-template-columns: 1fr; } }
 .progresso.visto i { width: var(--p); }
 @media (prefers-reduced-motion: reduce) { .progresso i { width: var(--p); } }
+
+/* Quadro do Asana: o card anda pelas colunas e o status do portal acompanha */
+.vis-kanban { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 8px 8px 30px; align-items: stretch; }
+.kb-col { background: rgba(127, 127, 127, .14); border-radius: 4px; padding: 4px 6px; }
+.kb-col b { font-size: .68rem; color: var(--suave); font-weight: 700; }
+.kb-card {
+  position: absolute; left: 8px; top: 30px; width: calc((100% - 28px) / 3 - 8px); margin-left: 4px;
+  padding: .35rem .45rem; background: var(--papel); color: var(--tinta); border-left: 4px solid #F06A6A;
+  border-radius: 3px; font-size: .72rem; box-shadow: 0 4px 8px -4px rgba(0,0,0,.35);
+}
+.kb-status { position: absolute; left: 8px; right: 8px; bottom: 6px; height: 1.2rem; font-size: .7rem; }
+.kb-status i { position: absolute; left: 0; font-style: normal; padding: .05rem .5rem; border-radius: 999px; opacity: 0; }
+.kb-status i:nth-child(1) { background: #FFD21F; color: #161616; opacity: 1; }
+.kb-status i:nth-child(2) { background: #2563c9; color: #fff; }
+.kb-status i:nth-child(3) { background: #1a8f4c; color: #fff; }
+.kb-status::before { content: "Portal do cliente:"; position: absolute; left: 0; top: .1rem; color: var(--suave); font-weight: 600; }
+.kb-status i { left: 7.2rem !important; }
+.vis-kanban.visto .kb-card { animation: kb-anda 6s ease-in-out infinite; }
+.vis-kanban.visto .kb-status i:nth-child(1) { animation: kb-s1 6s infinite; }
+.vis-kanban.visto .kb-status i:nth-child(2) { animation: kb-s2 6s infinite; }
+.vis-kanban.visto .kb-status i:nth-child(3) { animation: kb-s3 6s infinite; }
+@keyframes kb-anda {
+  0% { transform: translateX(0); opacity: 0; }
+  4%, 24% { transform: translateX(0); opacity: 1; }
+  33%, 57% { transform: translateX(calc(100% + 14px)); opacity: 1; }
+  66%, 92% { transform: translateX(calc(200% + 28px)); opacity: 1; }
+  97%, 100% { transform: translateX(calc(200% + 28px)); opacity: 0; }
+}
+@keyframes kb-s1 { 0%, 28% { opacity: 1; } 30%, 100% { opacity: 0; } }
+@keyframes kb-s2 { 0%, 30% { opacity: 0; } 33%, 61% { opacity: 1; } 64%, 100% { opacity: 0; } }
+@keyframes kb-s3 { 0%, 63% { opacity: 0; } 66%, 95% { opacity: 1; } 98%, 100% { opacity: 0; } }

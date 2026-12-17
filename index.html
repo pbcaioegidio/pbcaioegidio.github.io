@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
   <script>try { const t = localStorage.getItem('tema'); if (t === 'claro' || t === 'escuro') document.documentElement.dataset.tema = t; } catch (e) {}</script>
   <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('vai-imprimir');</script>
 </head>
@@ -129,7 +129,7 @@
               <li>App de acompanhamento de tratamento em React Native: questionário, diário de sintomas, vídeos e notificações (Firebase), com a API em Laravel migrada da versão 7 para a 9.</li>
               <li>Central de chamados em Laravel, Inertia, React e TypeScript integrada ao Asana: cada chamado vira tarefa, o status vem do quadro por webhook e comentários e anexos sincronizam nos dois sentidos. Coberta por testes.</li>
             </ul>
-            <ul class="icones"><li class="icone"><img src="icones/vuedotjs.svg" alt="" width="22" height="22" loading="lazy">Vue.js</li><li class="icone"><img src="icones/php.svg" alt="" width="22" height="22" loading="lazy">PHP</li><li class="icone"><img src="icones/laravel.svg" alt="" width="22" height="22" loading="lazy">Laravel</li><li class="icone"><img src="icones/react.svg" alt="" width="22" height="22" loading="lazy">React</li><li class="icone"><img src="icones/typescript.svg" alt="" width="22" height="22" loading="lazy">TypeScript</li><li class="icone"><img src="icones/vite.svg" alt="" width="22" height="22" loading="lazy">Vite</li><li class="icone"><img src="icones/inertia.svg" alt="" width="22" height="22" loading="lazy">Inertia</li><li class="icone"><img src="icones/tailwindcss.svg" alt="" width="22" height="22" loading="lazy">Tailwind CSS</li><li class="icone"><img src="icones/docker.svg" alt="" width="22" height="22" loading="lazy">Docker</li></ul>
+            <ul class="icones"><li class="icone"><img src="icones/vuedotjs.svg" alt="" width="22" height="22" loading="lazy">Vue.js</li><li class="icone"><img src="icones/php.svg" alt="" width="22" height="22" loading="lazy">PHP</li><li class="icone"><img src="icones/laravel.svg" alt="" width="22" height="22" loading="lazy">Laravel</li><li class="icone"><img src="icones/react.svg" alt="" width="22" height="22" loading="lazy">React</li><li class="icone"><img src="icones/typescript.svg" alt="" width="22" height="22" loading="lazy">TypeScript</li><li class="icone"><img src="icones/vite.svg" alt="" width="22" height="22" loading="lazy">Vite</li><li class="icone"><img src="icones/inertia.svg" alt="" width="22" height="22" loading="lazy">Inertia</li><li class="icone"><img src="icones/tailwindcss.svg" alt="" width="22" height="22" loading="lazy">Tailwind CSS</li><li class="icone"><img src="icones/docker.svg" alt="" width="22" height="22" loading="lazy">Docker</li><li class="icone"><img src="icones/asana.svg" alt="" width="22" height="22" loading="lazy">Asana</li></ul>
           </div>
         </li>
         <li>
@@ -216,6 +216,21 @@
             <p>Painel do contador e da empresa, cobrança por assinatura e cadastro de parceiros.</p>
           </div>
         </details>
+        <details class="cartaz">
+          <summary>
+            <span class="vis vis-kanban" aria-hidden="true">
+              <span class="kb-col"><b>A fazer</b></span><span class="kb-col"><b>Fazendo</b></span><span class="kb-col"><b>Feito</b></span>
+              <span class="kb-card">Chamado #128</span>
+              <span class="kb-status"><i>Aberto</i><i>Em atendimento</i><i>Resolvido</i></span>
+            </span>
+            <span class="cartaz-titulo">Central de chamados com Asana</span>
+            <span class="cartaz-resumo">O cliente abre o chamado num portal e a equipe trabalha no Asana. Os dois lados ficam iguais sozinhos.</span>
+            <span class="cartaz-stack">Laravel · React · TypeScript · API do Asana</span>
+          </summary>
+          <div class="cartaz-detalhe">
+            <p>Cada chamado vira uma tarefa no projeto do cliente no Asana. Quando a equipe move o card, um webhook atualiza o status no portal. Comentários e anexos sincronizam nos dois sentidos, e o cliente recebe e-mail a cada mudança. Fiz a primeira versão, com Laravel, Inertia, React e TypeScript.</p>
+          </div>
+        </details>
       </div>
     </section>
 
@@ -295,7 +310,7 @@
           </div>
           <div class="area">
             <h4>Integrações</h4>
-            <ul class="icones"><li class="icone"><span class="selo-int selo-ml" aria-hidden="true">ML</span>Mercado Livre</li><li class="icone"><img src="icones/shopee.svg" alt="" width="22" height="22" loading="lazy">Shopee</li><li class="icone"><span class="selo-int selo-nfe" aria-hidden="true">NF-e</span>NF-e (SEFAZ)</li><li class="icone"><img src="icones/whatsapp.svg" alt="" width="22" height="22" loading="lazy">WhatsApp</li><li class="icone"><img src="icones/claude.svg" alt="" width="22" height="22" loading="lazy">Claude (IA)</li></ul>
+            <ul class="icones"><li class="icone"><span class="selo-int selo-ml" aria-hidden="true">ML</span>Mercado Livre</li><li class="icone"><img src="icones/shopee.svg" alt="" width="22" height="22" loading="lazy">Shopee</li><li class="icone"><span class="selo-int selo-nfe" aria-hidden="true">NF-e</span>NF-e (SEFAZ)</li><li class="icone"><img src="icones/whatsapp.svg" alt="" width="22" height="22" loading="lazy">WhatsApp</li><li class="icone"><img src="icones/claude.svg" alt="" width="22" height="22" loading="lazy">Claude (IA)</li><li class="icone"><img src="icones/asana.svg" alt="" width="22" height="22" loading="lazy">Asana</li></ul>
           </div>
           <div class="area">
             <h4>Qualidade</h4>
@@ -398,6 +413,6 @@
     <p>Caio da Silva Egidio, Goiânia-GO</p>
   </footer>
 
-  <script src="script.js?v=7"></script>
+  <script src="script.js?v=8"></script>
 </body>
 </html>
