@@ -786,3 +786,4 @@ h3 { font-variation-settings: "wdth" 85; font-weight: 750; font-size: 1.35rem; l
 @keyframes kb-s1 { 0%, 28% { opacity: 1; } 30%, 100% { opacity: 0; } }
 @keyframes kb-s2 { 0%, 30% { opacity: 0; } 33%, 61% { opacity: 1; } 64%, 100% { opacity: 0; } }
 @keyframes kb-s3 { 0%, 63% { opacity: 0; } 66%, 95% { opacity: 1; } 98%, 100% { opacity: 0; } }
+.selo-pag { background: #1fb35b; color: #fff; }
