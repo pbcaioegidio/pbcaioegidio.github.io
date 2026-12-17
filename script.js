@@ -88,7 +88,12 @@
   ficha.addEventListener('click', (e) => { if (e.target === ficha) ficha.close(); });
 
   // Desenhos dos projetos: animam uma vez, quando aparecem na tela.
-  const desenhos = document.querySelectorAll('.vis');
+  // Chips de tecnologia entram um a um.
+  document.querySelectorAll('.icones').forEach((lista) => {
+    if (!semMovimento) lista.classList.add('vem');
+    lista.querySelectorAll('li').forEach((li, i) => li.style.setProperty('--i', i));
+  });
+  const desenhos = document.querySelectorAll('.vis, .pv, .conversa, .icones');
   if ('IntersectionObserver' in window && !semMovimento) {
     const olho = new IntersectionObserver((itens) => {
       for (const item of itens) {
@@ -97,7 +102,7 @@
           olho.unobserve(item.target);
         }
       }
-    }, { threshold: 0.6 });
+    }, { threshold: 0.45 });
     desenhos.forEach((d) => olho.observe(d));
   } else {
     desenhos.forEach((d) => d.classList.add('visto'));
@@ -108,4 +113,43 @@
     // Começa quando a fonte carregou, para a etiqueta não mudar de tamanho no meio.
     (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(imprimir, 350));
   }
+
+  // Linha do tempo: o trilho enche conforme a página desce e cada emprego acende.
+  const linha = document.getElementById('linha');
+  const empregos = linha ? [...linha.children] : [];
+  function atualizarLinha() {
+    const alvo = window.innerHeight * 0.65;
+    const r = linha.getBoundingClientRect();
+    const progresso = Math.min(1, Math.max(0, (alvo - r.top) / r.height));
+    linha.style.setProperty('--progresso', progresso.toFixed(3));
+    for (const li of empregos) li.classList.toggle('aceso', li.getBoundingClientRect().top + 30 < alvo);
+  }
+  if (linha) {
+    if (semMovimento) {
+      linha.style.setProperty('--progresso', 1);
+      empregos.forEach((li) => li.classList.add('aceso'));
+    } else {
+      let pedido = false;
+      const agendar = () => { if (!pedido) { pedido = true; requestAnimationFrame(() => { pedido = false; atualizarLinha(); }); } };
+      window.addEventListener('scroll', agendar, { passive: true });
+      window.addEventListener('resize', agendar);
+      atualizarLinha();
+    }
+  }
+
+  // Tema: sistema, claro ou escuro (guardado no aparelho).
+  const botoesTema = document.querySelectorAll('.tema button');
+  function aplicarTema(tema) {
+    if (tema === 'claro' || tema === 'escuro') document.documentElement.dataset.tema = tema;
+    else delete document.documentElement.dataset.tema;
+    botoesTema.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tema === (tema || 'sistema'))));
+  }
+  let temaSalvo = 'sistema';
+  try { temaSalvo = localStorage.getItem('tema') || 'sistema'; } catch (e) {}
+  aplicarTema(temaSalvo);
+  botoesTema.forEach((b) => b.addEventListener('click', () => {
+    const tema = b.dataset.tema;
+    try { if (tema === 'sistema') localStorage.removeItem('tema'); else localStorage.setItem('tema', tema); } catch (e) {}
+    aplicarTema(tema);
+  }));
 })();
