@@ -37,7 +37,7 @@ html[data-tema="escuro"] {
 }
 html[data-tema="claro"] { color-scheme: light; }
 
-* { box-sizing: border-box; }
+*, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
   margin: 0;
@@ -709,3 +709,22 @@ h3 { font-variation-settings: "wdth" 85; font-weight: 750; font-size: 1.35rem; l
   .b-resposta { max-height: none !important; opacity: 1 !important; }
   .vai-imprimir .linha > li > div { opacity: 1; transform: none; }
 }
+
+/* Ícones por emprego e selos das integrações sem ícone oficial */
+.linha .icones { margin: 1rem 0 0; }
+.selo-int {
+  display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%;
+  font-size: .58rem; font-weight: 900; letter-spacing: -.02em; line-height: 1;
+}
+.selo-ml { background: #FFE600; color: #2D3277; }
+.selo-nfe { background: #1a8f4c; color: #fff; }
+.selo-ora { background: #fff; color: #C74634; border: 2.5px solid #C74634; font-size: .5rem; }
+.selo-pest { background: #fff; color: #7d47e8; font-size: .62rem; }
+.cursos-titulo { margin: 2.5rem 0 1rem; }
+.cursos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; }
+.cursos li { display: grid; gap: .2rem; padding: .9rem 1rem; background: var(--superficie); border: 1px solid var(--linha); border-left: 4px solid #1a8f4c; border-radius: var(--raio); }
+.cursos strong { color: var(--titulo); line-height: 1.25; }
+.cursos span { color: var(--suave); font-size: .92rem; }
+.cursos span::before { content: "✓ concluído · "; color: #1a9a50; font-weight: 700; }
+@media (max-width: 820px) { .cursos { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 480px) { .cursos { grid-template-columns: 1fr; } }
