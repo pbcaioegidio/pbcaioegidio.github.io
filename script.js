@@ -93,7 +93,17 @@
     if (!semMovimento) lista.classList.add('vem');
     lista.querySelectorAll('li').forEach((li, i) => li.style.setProperty('--i', i));
   });
-  const desenhos = document.querySelectorAll('.vis, .pv, .conversa, .icones');
+  // Barra da graduação em andamento: quanto do curso já passou, pela data de hoje.
+  document.querySelectorAll('.progresso').forEach((barra) => {
+    const ini = new Date(barra.dataset.inicio), fim = new Date(barra.dataset.fim);
+    const pct = Math.round(Math.min(1, Math.max(0, (Date.now() - ini) / (fim - ini))) * 100);
+    barra.style.setProperty('--p', pct + '%');
+    const legenda = document.createElement('span');
+    legenda.className = 'progresso-legenda';
+    legenda.textContent = pct + '% do curso';
+    barra.after(legenda);
+  });
+  const desenhos = document.querySelectorAll('.vis, .pv, .conversa, .icones, .progresso');
   if ('IntersectionObserver' in window && !semMovimento) {
     const olho = new IntersectionObserver((itens) => {
       for (const item of itens) {

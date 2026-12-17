@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=7">
   <script>try { const t = localStorage.getItem('tema'); if (t === 'claro' || t === 'escuro') document.documentElement.dataset.tema = t; } catch (e) {}</script>
   <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('vai-imprimir');</script>
 </head>
@@ -271,44 +271,81 @@
 
     <section class="bloco" id="stack" aria-labelledby="t-stack">
       <h2 id="t-stack">Tecnologias</h2>
-      <div class="stack">
-        <div>
-          <h3>Uso no trabalho</h3>
-          <ul class="icones"><li class="icone"><img src="icones/php.svg" alt="" width="22" height="22" loading="lazy">PHP</li><li class="icone"><img src="icones/laravel.svg" alt="" width="22" height="22" loading="lazy">Laravel</li><li class="icone"><img src="icones/go.svg" alt="" width="22" height="22" loading="lazy">Go</li><li class="icone"><img src="icones/javascript.svg" alt="" width="22" height="22" loading="lazy">JavaScript</li><li class="icone"><img src="icones/typescript.svg" alt="" width="22" height="22" loading="lazy">TypeScript</li><li class="icone"><img src="icones/vuedotjs.svg" alt="" width="22" height="22" loading="lazy">Vue.js</li><li class="icone"><img src="icones/react.svg" alt="" width="22" height="22" loading="lazy">React</li><li class="icone"><img src="icones/vite.svg" alt="" width="22" height="22" loading="lazy">Vite</li><li class="icone"><img src="icones/tailwindcss.svg" alt="" width="22" height="22" loading="lazy">Tailwind CSS</li><li class="icone"><img src="icones/flutter.svg" alt="" width="22" height="22" loading="lazy">Flutter</li><li class="icone"><img src="icones/dart.svg" alt="" width="22" height="22" loading="lazy">Dart</li><li class="icone"><img src="icones/mysql.svg" alt="" width="22" height="22" loading="lazy">MySQL</li><li class="icone"><img src="icones/postgresql.svg" alt="" width="22" height="22" loading="lazy">PostgreSQL</li><li class="icone"><img src="icones/docker.svg" alt="" width="22" height="22" loading="lazy">Docker</li><li class="icone"><img src="icones/githubactions.svg" alt="" width="22" height="22" loading="lazy">GitHub Actions</li><li class="icone"><img src="icones/linux.svg" alt="" width="22" height="22" loading="lazy">Linux</li></ul>
-          <dl>
-            <dt>Back-end</dt><dd>PHP, Laravel, Go, APIs REST, filas, webhooks</dd>
-            <dt>Front-end</dt><dd>JavaScript, TypeScript, Vue.js, React, Vite, Tailwind CSS</dd>
-            <dt>Mobile</dt><dd>Flutter e Dart, React Native</dd>
-            <dt>Dados</dt><dd>MySQL, PostgreSQL, Oracle (WinThor)</dd>
-            <dt>Entrega</dt><dd>Docker, GitHub Actions (CI/CD), Linux, deploy em VPS</dd>
-            <dt>Integrações</dt><dd>Mercado Livre, Shopee, NF-e (SEFAZ), WhatsApp, Claude (IA)</dd>
-            <dt>Qualidade</dt><dd>Pest (unitários, feature e navegador), testes de regressão</dd>
-          </dl>
-        </div>
-        <div class="stack-estudo">
-          <h3>Estudando</h3>
-          <p>Node.js, Python, C#/.NET, Java, Kotlin, Next.js, Inertia.js, SQLite, Redis, FFmpeg</p>
-          <p class="stack-obs">Uso em cursos e projetos pessoais, ainda não em trabalho.</p>
+      <p class="bloco-nota">O que eu uso no trabalho, separado do que ainda estou estudando.</p>
+      <div class="areas">
+          <div class="area">
+            <h4>Back-end</h4>
+            <ul class="icones"><li class="icone"><img src="icones/php.svg" alt="" width="22" height="22" loading="lazy">PHP</li><li class="icone"><img src="icones/laravel.svg" alt="" width="22" height="22" loading="lazy">Laravel</li><li class="icone"><img src="icones/go.svg" alt="" width="22" height="22" loading="lazy">Go</li><li class="icone icone-texto">APIs REST</li><li class="icone icone-texto">Filas e jobs</li><li class="icone icone-texto">Webhooks</li></ul>
+          </div>
+          <div class="area">
+            <h4>Front-end</h4>
+            <ul class="icones"><li class="icone"><img src="icones/javascript.svg" alt="" width="22" height="22" loading="lazy">JavaScript</li><li class="icone"><img src="icones/typescript.svg" alt="" width="22" height="22" loading="lazy">TypeScript</li><li class="icone"><img src="icones/vuedotjs.svg" alt="" width="22" height="22" loading="lazy">Vue.js</li><li class="icone"><img src="icones/react.svg" alt="" width="22" height="22" loading="lazy">React</li><li class="icone"><img src="icones/vite.svg" alt="" width="22" height="22" loading="lazy">Vite</li><li class="icone"><img src="icones/tailwindcss.svg" alt="" width="22" height="22" loading="lazy">Tailwind CSS</li></ul>
+          </div>
+          <div class="area">
+            <h4>Mobile</h4>
+            <ul class="icones"><li class="icone"><img src="icones/flutter.svg" alt="" width="22" height="22" loading="lazy">Flutter</li><li class="icone"><img src="icones/dart.svg" alt="" width="22" height="22" loading="lazy">Dart</li><li class="icone"><img src="icones/react.svg" alt="" width="22" height="22" loading="lazy">React Native</li></ul>
+          </div>
+          <div class="area">
+            <h4>Dados</h4>
+            <ul class="icones"><li class="icone"><img src="icones/mysql.svg" alt="" width="22" height="22" loading="lazy">MySQL</li><li class="icone"><img src="icones/postgresql.svg" alt="" width="22" height="22" loading="lazy">PostgreSQL</li><li class="icone"><span class="selo-int selo-ora" aria-hidden="true">ORA</span>Oracle (WinThor)</li></ul>
+          </div>
+          <div class="area">
+            <h4>Entrega</h4>
+            <ul class="icones"><li class="icone"><img src="icones/docker.svg" alt="" width="22" height="22" loading="lazy">Docker</li><li class="icone"><img src="icones/githubactions.svg" alt="" width="22" height="22" loading="lazy">GitHub Actions</li><li class="icone"><img src="icones/linux.svg" alt="" width="22" height="22" loading="lazy">Linux</li><li class="icone icone-texto">Deploy em VPS</li></ul>
+          </div>
+          <div class="area">
+            <h4>Integrações</h4>
+            <ul class="icones"><li class="icone"><span class="selo-int selo-ml" aria-hidden="true">ML</span>Mercado Livre</li><li class="icone"><img src="icones/shopee.svg" alt="" width="22" height="22" loading="lazy">Shopee</li><li class="icone"><span class="selo-int selo-nfe" aria-hidden="true">NF-e</span>NF-e (SEFAZ)</li><li class="icone"><img src="icones/whatsapp.svg" alt="" width="22" height="22" loading="lazy">WhatsApp</li><li class="icone"><img src="icones/claude.svg" alt="" width="22" height="22" loading="lazy">Claude (IA)</li></ul>
+          </div>
+          <div class="area">
+            <h4>Qualidade</h4>
+            <ul class="icones"><li class="icone"><span class="selo-int selo-pest" aria-hidden="true">P</span>Pest</li><li class="icone icone-texto">Testes de navegador</li><li class="icone icone-texto">Testes de regressão</li></ul>
+          </div>
+        <div class="area area-estudo">
+          <h4>Estudando</h4>
+          <ul class="icones"><li class="icone"><img src="icones/nodedotjs.svg" alt="" width="22" height="22" loading="lazy">Node.js</li><li class="icone"><img src="icones/python.svg" alt="" width="22" height="22" loading="lazy">Python</li><li class="icone"><img src="icones/dotnet.svg" alt="" width="22" height="22" loading="lazy">C# / .NET</li><li class="icone"><img src="icones/openjdk.svg" alt="" width="22" height="22" loading="lazy">Java</li><li class="icone"><img src="icones/kotlin.svg" alt="" width="22" height="22" loading="lazy">Kotlin</li><li class="icone"><img src="icones/nextdotjs.svg" alt="" width="22" height="22" loading="lazy">Next.js</li><li class="icone"><img src="icones/inertia.svg" alt="" width="22" height="22" loading="lazy">Inertia.js</li><li class="icone"><img src="icones/sqlite.svg" alt="" width="22" height="22" loading="lazy">SQLite</li><li class="icone"><img src="icones/redis.svg" alt="" width="22" height="22" loading="lazy">Redis</li><li class="icone"><img src="icones/ffmpeg.svg" alt="" width="22" height="22" loading="lazy">FFmpeg</li></ul>
+          <p>Uso em cursos e projetos pessoais, ainda não em trabalho.</p>
         </div>
       </div>
     </section>
 
     <section class="bloco" id="formacao" aria-labelledby="t-formacao">
       <h2 id="t-formacao">Formação</h2>
-      <ul class="formacao">
-        <li><strong>Tecnólogo em Análise e Desenvolvimento de Sistemas (ADS)</strong><span>UNIGOIÁS, 2022 a 2024, concluído</span></li>
-        <li><strong>Pós-graduação em Desenvolvimento Web Full Stack</strong><span>Anhanguera, 360 h, concluída em 04/2026</span></li>
-        <li><strong>Pós-graduação em Desenvolvimento de Aplicações Mobile</strong><span>Anhanguera, 360 h, concluída em 04/2026</span></li>
-        <li><strong>Engenharia de Software (bacharelado)</strong><span>Cruzeiro do Sul, em andamento, previsão 2029</span></li>
+      <ul class="diplomas">
+        <li class="diploma">
+          <span class="diploma-icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/><path d="M22 9v6"/></svg></span>
+          <span class="diploma-status ok">Concluído</span>
+          <strong>Tecnólogo em Análise e Desenvolvimento de Sistemas (ADS)</strong>
+          <span class="diploma-onde">UNIGOIÁS · 2022 a 2024</span>
+        </li>
+        <li class="diploma">
+          <span class="diploma-icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/><path d="M22 9v6"/></svg></span>
+          <span class="diploma-status ok">Concluída</span>
+          <strong>Pós-graduação em Desenvolvimento Web Full Stack</strong>
+          <span class="diploma-onde">Anhanguera · 2025 a 2026</span>
+        </li>
+        <li class="diploma">
+          <span class="diploma-icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/><path d="M22 9v6"/></svg></span>
+          <span class="diploma-status ok">Concluída</span>
+          <strong>Pós-graduação em Desenvolvimento de Aplicações Mobile</strong>
+          <span class="diploma-onde">Anhanguera · 2025 a 2026</span>
+        </li>
+        <li class="diploma diploma-andamento">
+          <span class="diploma-icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/><path d="M22 9v6"/></svg></span>
+          <span class="diploma-status">Em andamento</span>
+          <strong>Bacharelado em Engenharia de Software</strong>
+          <span class="diploma-onde">Cruzeiro do Sul · 2025 a 2029</span>
+          <span class="progresso" data-inicio="2025-06-01" data-fim="2029-06-30"><i></i></span>
+        </li>
       </ul>
       <h3 class="cursos-titulo">Cursos concluídos</h3>
       <ul class="cursos">
-        <li><strong>Projeto de Sistemas Web</strong><span>IFRS · 30 h</span></li>
-        <li><strong>Redes de Computadores</strong><span>IFRS · 30 h</span></li>
-        <li><strong>Banco de Dados 1: fundamentos</strong><span>IFRS · 20 h</span></li>
-        <li><strong>Estrutura de Dados</strong><span>IFRS · 20 h</span></li>
-        <li><strong>Sistemas Operacionais</strong><span>IFRS · 20 h</span></li>
-        <li><strong>Python Fundamental 1</strong><span>IFSC · 20 h</span></li>
+        <li><strong>Projeto de Sistemas Web</strong><span>IFRS</span></li>
+        <li><strong>Redes de Computadores</strong><span>IFRS</span></li>
+        <li><strong>Banco de Dados 1: fundamentos</strong><span>IFRS</span></li>
+        <li><strong>Estrutura de Dados</strong><span>IFRS</span></li>
+        <li><strong>Sistemas Operacionais</strong><span>IFRS</span></li>
+        <li><strong>Python Fundamental 1</strong><span>IFSC</span></li>
       </ul>
     </section>
 
@@ -361,6 +398,6 @@
     <p>Caio da Silva Egidio, Goiânia-GO</p>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=7"></script>
 </body>
 </html>
