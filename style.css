@@ -334,9 +334,9 @@ h3 { font-variation-settings: "wdth" 85; font-weight: 750; font-size: 1.35rem; l
 @keyframes ficha { from { opacity: 0; transform: translateY(16px) scale(.97); } }
 .ficha-lido { margin: 0 0 .3rem; color: #3ddc84; font-weight: 700; font-size: .9rem; }
 .ficha h2 { color: #fff; font-size: 2.6rem; margin-bottom: 1rem; }
-.ficha dl { display: grid; grid-template-columns: 5.5rem 1fr; gap: .4rem .8rem; margin: 0 0 1.4rem; }
+.ficha dl { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: .4rem .8rem; margin: 0 0 1.4rem; }
 .ficha dt { color: #9aa6b2; font-weight: 600; }
-.ficha dd { margin: 0; }
+.ficha dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
 .ficha .botao { border-color: #e8eef3; color: #e8eef3; }
 .ficha .botao:hover { background: rgba(255,255,255,.08); }
 .ficha .botao-cheio { background: var(--oferta); border-color: var(--oferta); color: var(--tinta); }
